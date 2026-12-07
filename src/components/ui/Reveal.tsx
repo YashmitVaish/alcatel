@@ -1,0 +1,25 @@
+"use client";
+
+import { useEffect, useRef, type ElementType, type ReactNode, type CSSProperties } from "react";
+import { cn } from "@/lib/cn";
+
+/** Fades/rises children in once when they enter the viewport. Content is always visible without JS or with reduced motion. */
+export function Reveal({ children, as: Tag = "div", delay = 0, className, style }: { children: ReactNode; as?: ElementType; delay?: number; className?: string; style?: CSSProperties }) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) { el.classList.add("is-visible"); return; }
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { el.classList.add("is-visible"); io.disconnect(); } }),
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <Tag ref={ref} className={cn("reveal", className)} style={{ ...style, ["--reveal-delay" as string]: `${delay}ms` }}>
+      {children}
+    </Tag>
+  );
+}
