@@ -29,7 +29,7 @@ export function Footer() {
             {site.logoReversed ? (
               <Logo height={30} reversed />
             ) : (
-              <span className="inline-flex rounded-[6px] bg-beige">
+              <span className="inline-flex rounded-[6px] bg-white">
                 <Logo height={30} />
               </span>
             )}

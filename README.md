@@ -40,7 +40,7 @@ Every empty value falls back to a labelled state ("To be announced", "Available 
 
 | Setting | Where | Empty behaviour |
 |---|---|---|
-| Alcatel logo | `src/assets/brand/alcatel-logo.(svg\|png\|webp)`; optional reversed version: `alcatel-logo-reversed.*` | Text placeholder + console warning |
+| Alcatel logo | `src/assets/brand/alcatel-logo.(svg\|png\|webp\|jpeg)` (current: `alcatel-logo.jpeg`); optional reversed version: `alcatel-logo-reversed.*` | Text placeholder + console warning |
 | Headline, core message, supporting line, promise | `site.campaign` | — |
 | Launch phase | `site.launchPhase` = `prelaunch` \| `launch` \| `live` | Default `prelaunch` → "Notify me on Amazon" |
 | Launch event | `site.launchEvent` `{ date, city, livestreamUrl }` | Hidden |
