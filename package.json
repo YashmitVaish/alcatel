@@ -1,0 +1,38 @@
+{
+  "name": "alcatel-next-chapter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/sync-logo.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/sync-logo.mjs",
+    "build": "next build",
+    "preview": "npx serve out",
+    "typecheck": "node scripts/sync-logo.mjs && tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@radix-ui/react-accordion": "^1.3.3",
+    "@radix-ui/react-dialog": "^1.3.3",
+    "@radix-ui/react-progress": "^1.2.3",
+    "@radix-ui/react-radio-group": "^1.5.3",
+    "@radix-ui/react-tabs": "^1.2.3",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.88.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
